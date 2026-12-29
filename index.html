@@ -4,392 +4,985 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100707">
 <title>ONEPIECE Network | Minecraft Server</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Join the ONEPIECE Minecraft multiplayer network. Explore, build and make your own adventure.">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700;800&display=swap');
+
 :root {
-  --red:#ff263d;
-  --red2:#a60018;
-  --bg:#090708;
-  --panel:#160d10;
-  --white:#f7eeee;
-  --muted:#a99a9d;
+  --red: #ff202b;
+  --dark: #090909;
+  --panel: #151010;
+  --white: #f5f5f5;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.nav{
-  position:fixed;z-index:20;top:0;left:0;width:100%;
-  padding:17px 7%;display:flex;align-items:center;
-  justify-content:space-between;background:#090708e8;
-  border-bottom:1px solid #ffffff12;backdrop-filter:blur(14px);
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-.logo{font-family:Orbitron,sans-serif;font-size:21px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--red)}
-.nav-links{display:flex;gap:27px;align-items:center}
-.nav-links a{font-size:16px;font-weight:700;color:#cbbec0;transition:.2s}
-.nav-links a:hover{color:var(--red)}
-.discord-nav{background:var(--red);padding:10px 18px;border-radius:5px;color:white!important;font-family:Orbitron,sans-serif;font-size:11px!important}
-.menu{display:none;background:none;border:0;color:white;font-size:27px}
-.hero{
-  min-height:100vh;padding:125px 7% 65px;display:grid;
-  grid-template-columns:1fr 1fr;align-items:center;gap:30px;
-  background:radial-gradient(ellipse at 80% 50%,#6e071b38,transparent 48%),linear-gradient(135deg,#0a0708,#16080d 65%,#090708);
-  position:relative;overflow:hidden;
+
+html {
+  scroll-behavior: smooth;
 }
-.hero:before{content:"";position:absolute;width:500px;height:500px;border:1px solid #ff263d20;border-radius:50%;right:-130px;top:15%;box-shadow:0 0 100px #ff263d10}
-.eyebrow{color:var(--red);font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:4px;margin-bottom:20px}
-h1{font-family:Orbitron,sans-serif;font-size:clamp(42px,6vw,82px);line-height:1.04;font-weight:900;letter-spacing:-3px}
-h1 span{color:var(--red);text-shadow:0 0 30px #ff263d65}
-.hero-desc{color:#c0b1b4;font-size:21px;line-height:1.5;margin:25px 0 30px;max-width:520px}
-.buttons{display:flex;gap:13px;flex-wrap:wrap}
-.btn{border:1px solid var(--red);padding:13px 22px;border-radius:4px;font-family:Orbitron,sans-serif;font-size:11px;font-weight:800;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
-.btn.primary{background:var(--red);color:white}
-.btn.secondary{background:transparent;color:white}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 30px #ff263d35}
-.server-address{margin-top:24px;color:#b5a7a9;font-size:15px}
-.server-address strong{color:white}
-#copyFeedback{color:#ff596b;margin-left:8px}
-.scene-wrap{height:490px;position:relative;z-index:2}
-#scene{width:100%;height:100%;cursor:grab;display:block}
-#scene:active{cursor:grabbing}
-.scene-label{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);color:#9e858a;font-size:12px;letter-spacing:2px;white-space:nowrap}
-.section{padding:95px 7%;position:relative}
-.section-title{text-align:center;margin-bottom:45px}
-.section-title small{font-family:Orbitron,sans-serif;color:var(--red);letter-spacing:4px;font-size:11px}
-.section-title h2{font-family:Orbitron,sans-serif;font-size:clamp(28px,4vw,43px);margin-top:12px}
-.section-title p{color:var(--muted);font-size:18px;margin-top:12px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:linear-gradient(145deg,#1c1014,#100b0d);border:1px solid #ffffff13;padding:27px;border-radius:8px;transition:.25s;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-6px);border-color:#ff263d80}
-.card-icon{font-size:32px;margin-bottom:17px}
-.card h3{font-family:Orbitron,sans-serif;font-size:17px;margin-bottom:12px}
-.card p{color:#b8a9ac;font-size:17px;line-height:1.5}
-.tag{display:inline-block;background:#ff263d20;color:#ff6575;padding:5px 10px;border-radius:3px;font-size:12px;font-weight:700;margin:0 5px 10px 0}
-.address{background:#090708;border:1px solid #ffffff19;padding:12px;border-radius:4px;margin:15px 0;color:#fff;font-size:14px;overflow-wrap:anywhere}
-.small-btn{background:var(--red);border:0;color:white;padding:10px 14px;border-radius:4px;cursor:pointer;font-weight:700}
-.notice{margin:28px auto 0;max-width:850px;text-align:center;padding:19px;background:#ff263d12;border:1px solid #ff263d45;border-radius:6px;color:#e9cfd3;font-size:17px}
-.notice strong{color:#ff6575}
-.blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.blog-card{min-height:190px;padding:28px;border:1px solid #ffffff15;background:linear-gradient(135deg,#1c1014,#100b0d);border-radius:7px}
-.blog-card small{color:var(--red);font-family:Orbitron,sans-serif;letter-spacing:2px}
-.blog-card h3{font-family:Orbitron,sans-serif;margin:16px 0;font-size:18px}
-.blog-card p{font-size:17px;color:#b8a9ac;line-height:1.5}
-.credits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.credit{text-align:center;padding:25px 12px;border:1px solid #ffffff14;background:#160d10;border-radius:6px;transition:.25s}
-.credit:hover{transform:translateY(-5px);border-color:#ff263d80}
-.credit .role{color:var(--red);font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:2px}
-.credit h3{font-size:23px;margin-top:10px}
-.discord-section{text-align:center;background:radial-gradient(ellipse,#650b1d65,transparent 70%),#10090c;border-top:1px solid #ff263d30;border-bottom:1px solid #ff263d30}
-.discord-section h2{font-family:Orbitron,sans-serif;font-size:clamp(27px,4vw,43px)}
-.discord-section p{color:#c0b1b4;font-size:19px;margin:17px 0 25px}
-footer{padding:28px 7%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#897b7e;font-size:14px;border-top:1px solid #ffffff12}
-footer strong{color:var(--red)}
-@media(max-width:800px){
- .nav{padding:15px 5%}
- .menu{display:block}
- .nav-links{display:none;position:absolute;top:65px;left:0;width:100%;padding:22px 7%;background:#10090c;flex-direction:column;align-items:flex-start}
- .nav-links.open{display:flex}
- .hero{grid-template-columns:1fr;padding:120px 6% 55px;text-align:center}
- .hero-desc{margin-left:auto;margin-right:auto}
- .buttons{justify-content:center}
- .scene-wrap{height:350px}
- .cards,.credits{grid-template-columns:1fr}
- .blog-grid{grid-template-columns:1fr}
- .section{padding:75px 6%}
- footer{justify-content:center;text-align:center}
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+button, a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header {
+  height: 72px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #080808;
+  border-bottom: 1px solid #4c1115;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: Orbitron, sans-serif;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+nav a {
+  font-weight: 800;
+  font-size: 17px;
+  transition: .2s;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+.discord-btn,
+.primary-btn {
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: white;
+  padding: 12px 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-block;
+  transition: .2s;
+  clip-path: polygon(8% 0,100% 0,92% 100%,0 100%);
+}
+
+.discord-btn:hover,
+.primary-btn:hover {
+  background: white;
+  color: var(--red);
+}
+
+.hero {
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  padding: 55px 5%;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #090909 5%, rgba(9,9,9,.92) 38%, rgba(9,9,9,.1) 100%),
+    radial-gradient(circle at 80% 50%, #681014, transparent 55%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, #090909, transparent 35%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-family: Orbitron, sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(35px, 5vw, 66px);
+  font-weight: 900;
+  line-height: 1.1;
+  font-style: italic;
+}
+
+.hero h1 span {
+  color: var(--red);
+}
+
+.hero p {
+  font-size: 20px;
+  margin: 22px 0;
+  color: #ddd;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.secondary-btn {
+  border: 1px solid white;
+  padding: 12px 22px;
+  font-weight: 800;
+  display: inline-block;
+  transition: .2s;
+}
+
+.secondary-btn:hover {
+  background: white;
+  color: black;
+}
+
+.server-ip {
+  margin-top: 25px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.server-ip button {
+  background: var(--red);
+  border: none;
+  color: white;
+  padding: 7px 13px;
+  margin-left: 8px;
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.hero-image {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 30px rgba(255,0,0,.25));
+  animation: heroFloat 5s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.section {
+  padding: 75px 6%;
+}
+
+.section-title {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(25px, 4vw, 38px);
+  margin-bottom: 12px;
+}
+
+.section-title span {
+  color: var(--red);
+}
+
+.section-subtitle {
+  color: #aaa;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: linear-gradient(145deg, #1d1111, #100d0d);
+  border: 1px solid #702027;
+  padding: 25px;
+  transition: .25s;
+}
+
+.card:hover {
+  border-color: var(--red);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px #ff10151c;
+}
+
+.card-label {
+  color: var(--red);
+  font-family: Orbitron, sans-serif;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-family: Orbitron, sans-serif;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #bbb;
+  font-size: 17px;
+}
+
+.copy-field {
+  margin-top: 18px;
+  background: #080808;
+  border: 1px solid #46151a;
+  padding: 12px;
+  text-align: center;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.copy-button {
+  display: block;
+  margin: 12px auto 0;
+  background: var(--red);
+  color: white;
+  border: none;
+  padding: 9px 22px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.note {
+  margin-top: 20px;
+  border: 1px solid #7d1b23;
+  padding: 14px;
+  color: #ddd;
+  background: #170d0e;
+}
+
+.scene-section {
+  background:
+    radial-gradient(ellipse at center, #361014 0%, #110909 55%, #090909 100%);
+}
+
+.scene-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.scene-description p {
+  font-size: 19px;
+  color: #bbb;
+  line-height: 1.6;
+}
+
+#scene {
+  height: 440px;
+  width: 100%;
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+#scene:active {
+  cursor: grabbing;
+}
+
+#scene canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.news-card {
+  border: 1px solid #651820;
+  background: #130d0e;
+  padding: 25px;
+}
+
+.news-card h3 {
+  font-family: Orbitron, sans-serif;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.news-card p {
+  color: #bbb;
+  font-size: 17px;
+}
+
+.crew-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.crew-card {
+  text-align: center;
+  background: #150d0e;
+  border: 1px solid #652027;
+  padding: 18px 8px;
+}
+
+.crew-card strong {
+  display: block;
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.crew-card span {
+  color: var(--red);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.crew-icon {
+  font-size: 32px;
+}
+
+.discord-section {
+  text-align: center;
+  background: linear-gradient(90deg, #16090b, #3b0b10, #16090b);
+  padding: 55px 20px;
+}
+
+.discord-section h2 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(24px, 4vw, 38px);
+  margin-bottom: 12px;
+}
+
+.discord-section p {
+  color: #ddd;
+  font-size: 18px;
+  margin-bottom: 22px;
+}
+
+footer {
+  background: #050505;
+  border-top: 1px solid #401116;
+  padding: 25px 5%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: #999;
+  font-size: 15px;
+}
+
+@media(max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-image {
+    margin-top: 25px;
+  }
+
+  .platforms {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .crew-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  header {
+    height: auto;
+    min-height: 65px;
+    padding: 15px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 13px;
+  }
+
+  .header-discord {
+    display: none;
+  }
+
+  .hero {
+    padding: 45px 5%;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .crew-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #scene {
+    height: 320px;
+  }
+
+  footer {
+    text-align: center;
+    justify-content: center;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<nav class="nav">
+<header>
   <a class="logo" href="#home">ONE<span>PIECE</span></a>
-  <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
-  <div class="nav-links" id="navLinks">
+
+  <nav>
     <a href="#home">HOME</a>
     <a href="#join">JOIN</a>
-    <a href="#blog">BLOG</a>
-    <a href="#credits">CREDITS</a>
-    <a href="https://discord.gg/F8DeHtSku" target="_blank" rel="noopener" class="discord-nav">DISCORD ↗</a>
-  </div>
-</nav>
+    <a href="#news">NEWS</a>
+    <a href="#crew">CREDITS</a>
+  </nav>
 
-<header class="hero" id="home">
-  <div>
-    <div class="eyebrow">⚔ MINECRAFT MULTIPLAYER NETWORK</div>
-    <h1>YOUR<br>ADVENTURE<br>STARTS <span>HERE.</span></h1>
-    <p class="hero-desc">Explore, build, fight and make your own story. Join the ONEPIECE Minecraft community!</p>
-    <div class="buttons">
-      <a href="#join" class="btn primary">JOIN THE SERVER ↗</a>
-      <a href="https://discord.gg/F8DeHtSku" target="_blank" rel="noopener" class="btn secondary">DISCORD</a>
-    </div>
-    <div class="server-address">Java IP: <strong>paid23.skilloraclouds.com:20004</strong><span id="copyFeedback"></span></div>
-    <button class="small-btn" style="margin-top:12px" onclick="copyText('paid23.skilloraclouds.com:20004')">COPY JAVA IP</button>
-  </div>
-  <div class="scene-wrap">
-    <canvas id="scene"></canvas>
-    <div class="scene-label">DRAG TO ROTATE • 3D WORLD</div>
-  </div>
+  <a class="discord-btn header-discord"
+     href="https://discord.gg/F8DeHtSku"
+     target="_blank">DISCORD ↗</a>
 </header>
 
-<section class="section" id="join">
-  <div class="section-title">
-    <small>START YOUR JOURNEY</small>
-    <h2>CHOOSE YOUR PLATFORM</h2>
-    <p>Join ONEPIECE and start playing with the community.</p>
+<main>
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <div class="eyebrow">⚔ MINECRAFT MULTIPLAYER NETWORK</div>
+
+    <h1>
+      YOUR ADVENTURE<br>
+      STARTS <span>HERE.</span>
+    </h1>
+
+    <p>
+      Explore, build, fight and make your own story.<br>
+      Join the ONEPIECE Minecraft community!
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#join" class="primary-btn">JOIN THE SERVER ↗</a>
+      <a href="https://discord.gg/F8DeHtSku"
+         target="_blank" class="secondary-btn">DISCORD</a>
+    </div>
+
+    <div class="server-ip">
+      Java IP: paid23.skilloraclouds.com:20004
+      <button onclick="copyIP()">COPY IP</button>
+    </div>
   </div>
-  <div class="cards">
+
+  <div class="hero-image">
+    <img src="images/straw-hat-crew.png"
+         alt="Straw Hat pirate crew">
+  </div>
+
+</section>
+
+<section class="section" id="join">
+  <h2 class="section-title">CHOOSE YOUR <span>PLATFORM</span></h2>
+  <p class="section-subtitle">Join ONEPIECE and start playing with the community.</p>
+
+  <div class="platforms">
+
     <div class="card">
-      <div class="card-icon">☕</div>
-      <span class="tag">JAVA EDITION</span>
+      <div class="card-label">JAVA EDITION</div>
       <h3>JAVA PLAYERS</h3>
       <p>Connect using Minecraft Java Edition.</p>
-      <div class="address" id="javaAddress">paid23.skilloraclouds.com:20004</div>
-      <button class="small-btn" onclick="copyText('paid23.skilloraclouds.com:20004')">COPY JAVA IP</button>
+      <div class="copy-field">paid23.skilloraclouds.com:20004</div>
+      <button class="copy-button" onclick="copyIP()">COPY JAVA IP</button>
     </div>
+
     <div class="card">
-      <div class="card-icon">📱</div>
-      <span class="tag">BEDROCK EDITION</span>
+      <div class="card-label">BEDROCK EDITION</div>
       <h3>BEDROCK PLAYERS</h3>
-      <p>Bedrock connection details. Confirm the port with the server host before joining.</p>
-      <div class="address">Host: paid23.skilloraclouds.com<br>Port: Not confirmed</div>
-      <button class="small-btn" onclick="copyText('paid23.skilloraclouds.com')">COPY HOST</button>
+      <p>Bedrock connection details. Confirm the port with the server host.</p>
+      <div class="copy-field">
+        Host: paid23.skilloraclouds.com<br>
+        Port: Not confirmed
+      </div>
     </div>
+
     <div class="card">
-      <div class="card-icon">🔓</div>
-      <span class="tag">NON-PREMIUM</span>
+      <div class="card-label">NON-PREMIUM</div>
       <h3>CRACKED SUPPORT</h3>
-      <p>Cracked / non-premium players are welcome if the server administrator has enabled cracked access.</p>
-      <div class="address">Access: Administrator configuration required</div>
+      <p>Non-premium access depends on the server administrator's settings.</p>
+      <div class="copy-field">Check access with the server staff.</div>
     </div>
+
   </div>
-  <div class="notice">
-    <strong>SERVER CONNECTION NOTE:</strong> Java address is provided above.
-    Bedrock requires confirmed Bedrock support and port configuration.
-    Cracked access also depends on the server's actual settings.
+
+  <div class="note">
+    SERVER CONNECTION NOTE: Java address is provided above.
+    Bedrock requires a confirmed port. Non-premium access depends on server settings.
   </div>
 </section>
 
-<section class="section" id="blog" style="background:#0d090b">
-  <div class="section-title">
-    <small>WHAT'S HAPPENING</small>
-    <h2>SERVER NEWS & RULES</h2>
-    <p>Updates and community information.</p>
-  </div>
-  <div class="blog-grid">
-    <div class="blog-card">
-      <small>ANNOUNCEMENT / 01</small>
-      <h3>WELCOME TO ONEPIECE</h3>
-      <p>Our Minecraft community is preparing for adventure. Join our Discord for updates, news and server announcements.</p>
+<section class="section scene-section">
+  <div class="scene-layout">
+
+    <div class="scene-description">
+      <div class="eyebrow">EXPLORE THE WORLD</div>
+      <h2 class="section-title">A WORLD OF <span>ADVENTURE</span></h2>
+      <p>
+        Discover the floating voxel island. Drag the scene to rotate
+        the 3D island and explore its blocks, trees and glowing crystals.
+      </p>
     </div>
-    <div class="blog-card">
-      <small>SERVER RULES / 02</small>
-      <h3>RESPECT EVERY PLAYER</h3>
-      <p>No cheating, no exploiting, no harassment and no unnecessary spam. Respect staff and follow the server rules.</p>
-    </div>
+
+    <div id="scene"></div>
+
   </div>
 </section>
 
-<section class="section" id="credits">
-  <div class="section-title">
-    <small>THE CREW</small>
-    <h2>MEET OUR TEAM</h2>
-    <p>The people behind ONEPIECE.</p>
-  </div>
-  <div class="credits">
-    <div class="credit"><div class="role">OWNER</div><h3>LUFFY</h3></div>
-    <div class="credit"><div class="role">FOUNDER</div><h3>ZORO</h3></div>
-    <div class="credit"><div class="role">DEVELOPER 01</div><h3>DADDY_FOX</h3></div>
-    <div class="credit"><div class="role">DEVELOPER 02</div><h3>gondx__</h3></div>
-    <div class="credit"><div class="role">DEVELOPER 03</div><h3>TENSAIMYSH</h3></div>
-    <div class="credit"><div class="role">OP</div><h3>SANJI</h3></div>
+<section class="section" id="news">
+  <h2 class="section-title">SERVER NEWS <span>& RULES</span></h2>
+  <p class="section-subtitle">Updates and community information.</p>
+
+  <div class="news-grid">
+
+    <div class="news-card">
+      <h3>📢 WELCOME TO ONEPIECE</h3>
+      <p>
+        Our Minecraft community is preparing for adventure.
+        Join our Discord for updates and announcements.
+      </p>
+    </div>
+
+    <div class="news-card">
+      <h3>🛡 RESPECT EVERY PLAYER</h3>
+      <p>
+        No cheating, exploiting or harassment.
+        Respect other players and follow server rules.
+      </p>
+    </div>
+
   </div>
 </section>
 
-<section class="section discord-section">
-  <h2>JOIN OUR <span style="color:var(--red)">DISCORD</span></h2>
+<section class="section" id="crew">
+  <h2 class="section-title">MEET OUR <span>TEAM</span></h2>
+  <p class="section-subtitle">The people behind ONEPIECE.</p>
+
+  <div class="crew-grid">
+
+    <div class="crew-card">
+      <div class="crew-icon">👑</div>
+      <span>OWNER</span>
+      <strong>LUFFY</strong>
+    </div>
+
+    <div class="crew-card">
+      <div class="crew-icon">⚔️</div>
+      <span>FOUNDER</span>
+      <strong>ZORO</strong>
+    </div>
+
+    <div class="crew-card">
+      <div class="crew-icon">💻</div>
+      <span>DEVELOPER</span>
+      <strong>DADDY_FOX</strong>
+    </div>
+
+    <div class="crew-card">
+      <div class="crew-icon">💻</div>
+      <span>DEVELOPER</span>
+      <strong>gondx__</strong>
+    </div>
+
+    <div class="crew-card">
+      <div class="crew-icon">💻</div>
+      <span>DEVELOPER</span>
+      <strong>TENSAIMYSH</strong>
+    </div>
+
+    <div class="crew-card">
+      <div class="crew-icon">⭐</div>
+      <span>OP</span>
+      <strong>SANJI</strong>
+    </div>
+
+  </div>
+</section>
+
+<section class="discord-section">
+  <h2>JOIN OUR <span style="color:#ff202b">DISCORD</span></h2>
   <p>Meet players, get updates and become part of the ONEPIECE community.</p>
-  <a class="btn primary" href="https://discord.gg/F8DeHtSku" target="_blank" rel="noopener">JOIN DISCORD ↗</a>
+  <a href="https://discord.gg/F8DeHtSku"
+     target="_blank" class="primary-btn">JOIN DISCORD ↗</a>
 </section>
+
+</main>
 
 <footer>
-  <div>© 2026 <strong>ONEPIECE NETWORK</strong>. All rights reserved.</div>
-  <div>Not affiliated with Mojang or Microsoft.</div>
-  <div>MINECRAFT COMMUNITY • MADE FOR PLAYERS</div>
+  <span>© 2026 ONEPIECE NETWORK. All rights reserved.</span>
+  <span>Not affiliated with Mojang or Microsoft.</span>
+  <span>MINECRAFT COMMUNITY • MADE FOR PLAYERS</span>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
+function copyIP() {
+  const ip = "paid23.skilloraclouds.com:20004";
 
-menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => navLinks.classList.remove('open'));
+  navigator.clipboard.writeText(ip).then(() => {
+    alert("Java IP copied: " + ip);
+  }).catch(() => {
+    prompt("Copy the Java IP:", ip);
+  });
+}
+
+// ========================================
+// REAL 3D VOXEL FLOATING ISLAND
+// ========================================
+
+const container = document.getElementById("scene");
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  42,
+  container.clientWidth / container.clientHeight,
+  0.1,
+  1000
+);
+
+camera.position.set(9, 7, 11);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true
 });
 
-function copyText(text) {
-  const feedback = document.getElementById('copyFeedback');
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(() => {
-      feedback.textContent = 'Copied!';
-      setTimeout(() => feedback.textContent = '', 1800);
-    }).catch(() => fallbackCopy(text));
-  } else {
-    fallbackCopy(text);
-  }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(container.clientWidth, container.clientHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+
+container.innerHTML = "";
+container.appendChild(renderer.domElement);
+
+// LIGHTING
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+
+const sun = new THREE.DirectionalLight(0xffffff, 3);
+sun.position.set(8, 12, 8);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+scene.add(sun);
+
+const redGlow = new THREE.PointLight(0xff1010, 3, 20);
+redGlow.position.set(-4, 3, 4);
+scene.add(redGlow);
+
+// ISLAND GROUP
+
+const island = new THREE.Group();
+scene.add(island);
+
+// MATERIALS
+
+function material(color, emissive = 0x000000) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    emissive,
+    roughness: 0.9,
+    metalness: 0
+  });
 }
-function fallbackCopy(text) {
-  const input = document.createElement('textarea');
-  input.value = text;
-  document.body.appendChild(input);
-  input.select();
-  try {
-    document.execCommand('copy');
-    document.getElementById('copyFeedback').textContent = 'Copied!';
-  } catch (e) {
-    document.getElementById('copyFeedback').textContent = 'Copy unavailable';
-  }
-  input.remove();
-  setTimeout(() => document.getElementById('copyFeedback').textContent = '', 1800);
+
+const grassTop = material(0x56a832);
+const grassSide = material(0x347622);
+const dirt = material(0x754326);
+const darkDirt = material(0x4c291c);
+const treeWood = material(0x704020);
+const leaves = material(0x205d27);
+const redBlock = material(0xff1717, 0x660000);
+const stone = material(0x777777);
+
+// CREATE BLOCK
+
+function createBlock(x, y, z, materials, size = 1) {
+  const geometry = new THREE.BoxGeometry(size, size, size);
+  const cube = new THREE.Mesh(geometry, materials);
+
+  cube.position.set(x, y, z);
+  cube.castShadow = true;
+  cube.receiveShadow = true;
+
+  island.add(cube);
+  return cube;
 }
 
-// THREE.JS 3D BLOCK ISLAND
-const canvas = document.getElementById('scene');
-if (window.THREE && canvas) {
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  camera.position.set(7, 6, 9);
-  camera.lookAt(0, 0, 0);
+// GRASS BLOCK
 
-  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+function grassBlock(x, y, z) {
+  return createBlock(x, y, z, [
+    grassSide,
+    grassSide,
+    grassTop,
+    dirt,
+    grassSide,
+    grassSide
+  ]);
+}
 
-  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
-  const sun = new THREE.DirectionalLight(0xffffff, 2);
-  sun.position.set(5, 10, 7);
-  sun.castShadow = true;
-  scene.add(sun);
+// DIRT FOUNDATION
 
-  const redLight = new THREE.PointLight(0xff1739, 2.5, 20);
-  redLight.position.set(-4, 3, -3);
-  scene.add(redLight);
+for (let layer = 0; layer < 4; layer++) {
+  const radius = 3 - layer * 0.55;
 
-  const island = new THREE.Group();
-  scene.add(island);
+  for (let x = -3; x <= 3; x++) {
+    for (let z = -3; z <= 3; z++) {
+      if (Math.abs(x) > radius || Math.abs(z) > radius) continue;
 
-  const materials = {
-    grass: new THREE.MeshStandardMaterial({color:0x398c38, roughness:1}),
-    dirt: new THREE.MeshStandardMaterial({color:0x70401f, roughness:1}),
-    stone: new THREE.MeshStandardMaterial({color:0x62646a, roughness:1}),
-    dark: new THREE.MeshStandardMaterial({color:0x303238, roughness:1}),
-    trunk: new THREE.MeshStandardMaterial({color:0x70411f}),
-    leaves: new THREE.MeshStandardMaterial({color:0x237b37}),
-    red: new THREE.MeshStandardMaterial({color:0xc40e2b, emissive:0x38000b}),
-    gold: new THREE.MeshStandardMaterial({color:0xe7aa39, metalness:.3, roughness:.5})
-  };
-
-  function block(parent, x, y, z, material, sx=1, sy=1, sz=1) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz), material);
-    mesh.position.set(x,y,z);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    parent.add(mesh);
-    return mesh;
-  }
-
-  for(let x=-2;x<=2;x++){
-    for(let z=-2;z<=2;z++){
-      const edge = Math.abs(x)===2 || Math.abs(z)===2;
-      block(island,x,0,z,materials.grass);
-      block(island,x,-1,z,edge?materials.dirt:materials.stone);
-      if(edge && Math.random()>.5) block(island,x,-2,z,materials.dark);
+      createBlock(
+        x,
+        -0.5 - layer,
+        z,
+        layer % 2 === 0 ? dirt : darkDirt
+      );
     }
   }
+}
 
-  block(island,0,1,-1,materials.stone,2,1,2);
-  block(island,0,1.5,-1,materials.grass,1.8,.25,1.8);
+// GRASS TOP
 
-  block(island,-1,1,1,materials.trunk,.45,2,.45);
-  block(island,-1,2.3,1,materials.leaves,1.6,1,1.6);
-  block(island,-1,3,1,materials.leaves,1,1,1);
-
-  block(island,1.5,1,1.2,materials.dark,1.3,1.3,.35);
-  block(island,1.5,1,1.42,materials.red,.8,.8,.08);
-  block(island,1.5,1.65,1.2,materials.gold,.3,.3,.3);
-
-  const floaters = [];
-  for(let i=0;i<10;i++){
-    const a=i*Math.PI*2/10;
-    const obj=new THREE.Group();
-    block(obj,0,0,0,i%2?materials.stone:materials.red,.45,.45,.45);
-    obj.position.set(Math.cos(a)*3.7,1.5+Math.random()*2,Math.sin(a)*3.7);
-    scene.add(obj);
-    floaters.push({obj,baseY:obj.position.y,phase:i});
+for (let x = -2; x <= 2; x++) {
+  for (let z = -2; z <= 2; z++) {
+    grassBlock(x, 1, z);
   }
+}
 
-  const shadow = new THREE.Mesh(
-    new THREE.CircleGeometry(4.8,48),
-    new THREE.MeshBasicMaterial({color:0x8d0b23,transparent:true,opacity:.09})
+// STONE DETAILS
+
+[
+  [-3, 0, 0],
+  [3, 0, 0],
+  [0, 0, 3],
+  [0, 0, -3]
+].forEach(pos => {
+  createBlock(pos[0], pos[1], pos[2], stone, 0.7);
+});
+
+// TREE TRUNK
+
+for (let y = 2; y < 5; y++) {
+  createBlock(-1, y, -1, treeWood);
+}
+
+// TREE LEAVES
+
+for (let y = 4; y < 7; y++) {
+  for (let x = -2; x <= 0; x++) {
+    for (let z = -2; z <= 0; z++) {
+      if (Math.abs(x + 1) + Math.abs(z + 1) > 2) continue;
+      createBlock(x, y, z, leaves);
+    }
+  }
+}
+
+// RED CRYSTALS
+
+for (let i = 0; i < 4; i++) {
+  const angle = i * Math.PI / 2;
+
+  const crystal = createBlock(
+    Math.cos(angle) * 2,
+    2,
+    Math.sin(angle) * 2,
+    redBlock,
+    0.55
   );
-  shadow.rotation.x=-Math.PI/2;
-  shadow.position.y=-2.7;
-  island.add(shadow);
 
-  let dragging=false, previousX=0, previousY=0;
-  let rotationX=0, rotationY=0;
+  crystal.scale.y = 2;
+}
 
-  canvas.addEventListener('pointerdown',e=>{
-    dragging=true;previousX=e.clientX;previousY=e.clientY;
-    canvas.setPointerCapture(e.pointerId);
+// FLOATING VOXEL BLOCKS
+
+const floatingBlocks = [];
+
+for (let i = 0; i < 18; i++) {
+  const colors = [redBlock, stone, dirt, leaves];
+
+  const cube = new THREE.Mesh(
+    new THREE.BoxGeometry(0.35, 0.35, 0.35),
+    colors[i % colors.length]
+  );
+
+  const angle = Math.random() * Math.PI * 2;
+  const radius = 4 + Math.random() * 2;
+
+  cube.position.set(
+    Math.cos(angle) * radius,
+    Math.random() * 5 - 1,
+    Math.sin(angle) * radius
+  );
+
+  cube.castShadow = true;
+  scene.add(cube);
+
+  floatingBlocks.push({
+    mesh: cube,
+    y: cube.position.y,
+    phase: Math.random() * 6
   });
-  canvas.addEventListener('pointerup',()=>dragging=false);
-  canvas.addEventListener('pointercancel',()=>dragging=false);
-  canvas.addEventListener('pointermove',e=>{
-    if(!dragging)return;
-    rotationY+=(e.clientX-previousX)*.009;
-    rotationX+=(e.clientY-previousY)*.006;
-    previousX=e.clientX;previousY=e.clientY;
+}
+
+// DRAG ROTATION
+
+let dragging = false;
+let lastX = 0;
+let lastY = 0;
+let velocityX = 0;
+let velocityY = 0;
+
+renderer.domElement.addEventListener("pointerdown", e => {
+  dragging = true;
+  lastX = e.clientX;
+  lastY = e.clientY;
+  renderer.domElement.setPointerCapture(e.pointerId);
+});
+
+renderer.domElement.addEventListener("pointermove", e => {
+  if (!dragging) return;
+
+  const dx = e.clientX - lastX;
+  const dy = e.clientY - lastY;
+
+  velocityY = dx * 0.007;
+  velocityX = dy * 0.004;
+
+  lastX = e.clientX;
+  lastY = e.clientY;
+});
+
+function stopDrag() {
+  dragging = false;
+}
+
+renderer.domElement.addEventListener("pointerup", stopDrag);
+renderer.domElement.addEventListener("pointercancel", stopDrag);
+
+// ANIMATION
+
+function animate(time) {
+  requestAnimationFrame(animate);
+
+  if (!dragging) {
+    island.rotation.y += 0.003;
+  }
+
+  island.rotation.y += velocityY;
+  island.rotation.x += velocityX;
+
+  velocityX *= 0.94;
+  velocityY *= 0.94;
+
+  island.position.y = Math.sin(time * 0.001) * 0.15;
+
+  floatingBlocks.forEach(item => {
+    item.mesh.position.y =
+      item.y + Math.sin(time * 0.0015 + item.phase) * 0.4;
+
+    item.mesh.rotation.y += 0.008;
   });
 
-  function resize(){
-    const w=canvas.clientWidth||400;
-    const h=canvas.clientHeight||400;
-    renderer.setSize(w,h,false);
-    camera.aspect=w/h;
-    camera.updateProjectionMatrix();
-  }
-  if(window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
-  window.addEventListener('resize',resize);
-  resize();
+  renderer.render(scene, camera);
+}
 
-  const clock=new THREE.Clock();
-  function animate(){
-    requestAnimationFrame(animate);
-    const t=clock.getElapsedTime();
-    if(!dragging) rotationY+=.003;
-    island.rotation.y=rotationY;
-    island.rotation.x=rotationX;
-    island.position.y=Math.sin(t*1.2)*.12;
-    floaters.forEach(f=>{
-      f.obj.position.y=f.baseY+Math.sin(t*1.4+f.phase)*.25;
-      f.obj.rotation.x=t*.25;
-      f.obj.rotation.y=t*.4;
-    });
-    redLight.intensity=2.2+Math.sin(t*2)*.5;
-    renderer.render(scene,camera);
-  }
-  animate();
-} else {
-  canvas.insertAdjacentHTML('afterend','<p style="color:#ff6575;text-align:center">3D scene requires WebGL and an internet connection.</p>');
+animate(0);
+
+// RESPONSIVE RESIZE
+
+function resizeScene() {
+  const width = container.clientWidth;
+  const height = container.clientHeight;
+
+  if (!width || !height) return;
+
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(width, height);
+}
+
+window.addEventListener("resize", resizeScene);
+
+if ("ResizeObserver" in window) {
+  new ResizeObserver(resizeScene).observe(container);
 }
 </script>
+
 </body>
 </html>
 ```
