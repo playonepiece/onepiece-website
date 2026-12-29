@@ -8,44 +8,53 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#090909;color:#fff}
-nav{position:sticky;top:0;z-index:10;background:#111;border-bottom:1px solid #5b1717;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:24px;font-weight:900;color:#e33}
+body{font-family:Arial,sans-serif;background:#090909;color:white}
+nav{position:sticky;top:0;z-index:10;background:#111;border-bottom:1px solid #662222;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:24px;font-weight:900;color:#f33}
 nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold;font-size:13px}
-nav a:hover{color:#f44}
-.hero{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 20px;background:radial-gradient(ellipse at center,#401010 0%,#160909 45%,#090909 75%)}
-.tag{color:#ff6565;letter-spacing:4px;font-size:12px;margin-bottom:20px}
+nav a:hover{color:#f55}
+.hero{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 20px;background:radial-gradient(ellipse at center,#481111,#160909 48%,#090909 80%)}
+.tag{color:#ff6666;letter-spacing:4px;font-size:12px;margin-bottom:20px}
 h1{font-size:clamp(40px,8vw,85px);font-weight:1000;line-height:1.05;text-shadow:0 5px 25px #a00}
 .hero p{color:#ccc;max-width:600px;line-height:1.7;margin:22px 0}
-.btn{display:inline-block;background:#c21f1f;color:white;padding:14px 25px;border-radius:5px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;margin:6px}
+.btn{display:inline-block;background:#c21f1f;color:white;padding:14px 25px;border-radius:5px;text-decoration:none;font-weight:bold;border:0;cursor:pointer;margin:6px;transition:.2s}
 .btn:hover{background:#f33;transform:translateY(-2px)}
 section{padding:75px 8%;text-align:center}
 section h2{font-size:32px;margin-bottom:18px}
 section p{color:#bbb;line-height:1.8}
 .red{color:#f44}
 .ip{margin:25px auto;background:#171717;border:1px solid #662222;border-radius:8px;padding:20px;max-width:500px}
-.ip strong{display:block;font-size:20px;margin:10px}
+.ip strong{display:block;font-size:20px;margin:10px;overflow-wrap:anywhere}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px}
-.card{background:#151515;border:1px solid #333;border-radius:9px;padding:25px}
+.card{background:#151515;border:1px solid #333;border-radius:9px;padding:25px;transition:.2s}
+.card:hover{border-color:#b33;transform:translateY(-4px)}
 .card h3{color:#ff5555;margin-bottom:12px}
 .card p{font-size:14px}
-#island{width:100%;height:380px;background:#080808;border-radius:10px;border:1px solid #381515;overflow:hidden;margin-top:25px}
-#island canvas{display:block;width:100%;height:100%}
-.rules{text-align:left;max-width:650px;margin:25px auto}
+#island{width:100%;height:420px;background:#080808;border-radius:10px;border:1px solid #522020;overflow:hidden;margin-top:25px;position:relative}
+#island canvas{display:block;width:100%;height:100%;touch-action:none}
+.world-label{margin-top:12px;font-size:12px;color:#888}
+.rules{text-align:left;max-width:650px;margin:25px auto;padding-left:25px}
 .rules li{color:#ccc;margin:13px 0;line-height:1.5}
 footer{background:#111;padding:30px 15px;text-align:center;border-top:1px solid #492020}
 footer p{color:#888;font-size:13px;line-height:1.8}
 .editor{margin-top:20px!important;color:#ff5555!important;font-weight:bold;letter-spacing:2px;font-size:14px!important}
-@media(max-width:600px){nav{justify-content:center}nav a{margin:0 5px;font-size:11px}.hero{min-height:65vh}section{padding:55px 6%}#island{height:280px}}
+@media(max-width:600px){
+ nav{justify-content:center}
+ nav a{margin:0 5px;font-size:11px}
+ .hero{min-height:65vh}
+ section{padding:55px 6%}
+ #island{height:320px}
+}
 </style>
 </head>
 <body>
 
 <nav>
-<div class="logo">ONEPIECE<span class="red">HOME</span></div>
+<div class="logo">ONEPIECE<span style="color:white">HOME</span></div>
 <div>
 <a href="#home">HOME</a>
 <a href="#join">JOIN</a>
+<a href="#world">WORLD</a>
 <a href="#news">NEWS</a>
 <a href="#credits">CREDITS</a>
 <a href="#discord">DISCORD</a>
@@ -67,19 +76,20 @@ footer p{color:#888;font-size:13px;line-height:1.8}
 <p>JAVA SERVER IP</p>
 <strong id="serverIP">paid23.skilloraclouds.com:20004</strong>
 <button class="btn" onclick="copyIP()">COPY IP</button>
-<p id="copyStatus"></p>
+<p id="copyStatus" aria-live="polite"></p>
 </div>
 <div class="cards">
 <div class="card"><h3>JAVA EDITION</h3><p>Join using the server IP above.</p></div>
-<div class="card"><h3>BEDROCK</h3><p>Bedrock connection details: ask the server staff for the correct port.</p></div>
+<div class="card"><h3>BEDROCK</h3><p>Ask server staff for the Bedrock port and connection details.</p></div>
 <div class="card"><h3>COMMUNITY</h3><p>Meet players, explore and enjoy the adventure together.</p></div>
 </div>
 </section>
 
 <section id="world">
 <h2>EXPLORE THE <span class="red">WORLD</span></h2>
-<p>Discover a 3D voxel island. Drag to rotate the view.</p>
+<p>Explore a 3D voxel island. Drag with your mouse or finger to rotate it.</p>
 <div id="island"></div>
+<p class="world-label">INTERACTIVE 3D WORLD • DRAG TO ROTATE</p>
 </section>
 
 <section id="news">
@@ -128,77 +138,236 @@ footer p{color:#888;font-size:13px;line-height:1.8}
 <script>
 function copyIP(){
  const ip=document.getElementById("serverIP").textContent;
+ const status=document.getElementById("copyStatus");
+
  if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(ip).then(()=>document.getElementById("copyStatus").textContent="IP COPIED!");
+  navigator.clipboard.writeText(ip)
+   .then(()=>status.textContent="IP COPIED!")
+   .catch(()=>fallbackCopy(ip,status));
  }else{
-  const area=document.createElement("textarea");
-  area.value=ip;document.body.appendChild(area);area.select();
-  try{document.execCommand("copy");document.getElementById("copyStatus").textContent="IP COPIED!"}
-  catch(e){document.getElementById("copyStatus").textContent="Copy this IP manually."}
-  area.remove();
+  fallbackCopy(ip,status);
  }
 }
 
+function fallbackCopy(ip,status){
+ const area=document.createElement("textarea");
+ area.value=ip;
+ area.style.position="fixed";
+ area.style.opacity="0";
+ document.body.appendChild(area);
+ area.select();
+ try{
+  const success=document.execCommand("copy");
+  status.textContent=success?"IP COPIED!":"Copy this IP manually: "+ip;
+ }catch(e){
+  status.textContent="Copy this IP manually: "+ip;
+ }
+ area.remove();
+}
+
+/* FIXED 3D MINECRAFT WORLD */
 (function(){
  const container=document.getElementById("island");
- if(!window.THREE){container.textContent="3D preview could not load.";return}
- const scene=new THREE.Scene();
- scene.background=new THREE.Color(0x080808);
- const camera=new THREE.PerspectiveCamera(45,1,0.1,100);
- camera.position.set(7,6,9);
- const renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- container.appendChild(renderer.domElement);
- scene.add(new THREE.AmbientLight(0xffffff,0.7));
- const light=new THREE.DirectionalLight(0xffffff,1.2);
- light.position.set(5,10,7);scene.add(light);
 
- const island=new THREE.Group();scene.add(island);
- function block(x,y,z,color,sx=1,sy=1,sz=1){
-  const mesh=new THREE.Mesh(
-   new THREE.BoxGeometry(sx,sy,sz),
-   new THREE.MeshStandardMaterial({color})
-  );
-  mesh.position.set(x,y,z);island.add(mesh);
+ if(!window.THREE){
+  container.textContent="3D world could not load. Check your internet connection.";
+  return;
  }
- for(let x=-3;x<=3;x++){
-  for(let z=-3;z<=3;z++){
-   if(Math.abs(x)+Math.abs(z)>6)continue;
-   block(x,0,z,0x79502d);
-   block(x,0.55,z,0x368b35,1,0.12,1);
+
+ try{
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x080808);
+
+  const camera=new THREE.PerspectiveCamera(45,1,0.1,1000);
+  camera.position.set(15,13,19);
+  camera.lookAt(0,0,0);
+
+  const renderer=new THREE.WebGLRenderer({
+   antialias:true,
+   alpha:false
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  container.innerHTML="";
+  container.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff,0.8));
+
+  const sun=new THREE.DirectionalLight(0xffffff,1.5);
+  sun.position.set(10,20,10);
+  sun.castShadow=true;
+  scene.add(sun);
+
+  const world=new THREE.Group();
+  scene.add(world);
+
+  const grass=new THREE.MeshStandardMaterial({color:0x45a52f});
+  const dirt=new THREE.MeshStandardMaterial({color:0x79502d});
+  const stone=new THREE.MeshStandardMaterial({color:0x777777});
+  const wood=new THREE.MeshStandardMaterial({color:0x704323});
+  const leaves=new THREE.MeshStandardMaterial({color:0x217a29});
+  const sand=new THREE.MeshStandardMaterial({color:0xd9c17c});
+
+  function cube(x,y,z,material,sx=1,sy=1,sz=1){
+   const mesh=new THREE.Mesh(
+    new THREE.BoxGeometry(sx,sy,sz),
+    material
+   );
+   mesh.position.set(x,y,z);
+   mesh.castShadow=true;
+   mesh.receiveShadow=true;
+   world.add(mesh);
+   return mesh;
   }
- }
- for(let i=0;i<7;i++){
-  const x=Math.round(Math.random()*5-2),z=Math.round(Math.random()*5-2);
-  block(x,1.1,z,0x79502d,0.25,1,0.25);
-  block(x,1.9,z,0x287b32,1.2,1.1,1.2);
- }
- const sea=new THREE.Mesh(
-  new THREE.BoxGeometry(12,0.15,12),
-  new THREE.MeshStandardMaterial({color:0x123c68,transparent:true,opacity:0.7})
- );
- sea.position.y=-1.1;scene.add(sea);
 
- let dragging=false,lastX=0,lastY=0;
- renderer.domElement.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY});
- window.addEventListener("pointerup",()=>dragging=false);
- window.addEventListener("pointermove",e=>{
-  if(!dragging)return;
-  island.rotation.y+=(e.clientX-lastX)*0.01;
-  island.rotation.x+=(e.clientY-lastY)*0.005;
-  lastX=e.clientX;lastY=e.clientY;
- });
- function resize(){
-  const w=container.clientWidth,h=container.clientHeight;
-  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);
+  // Island ground
+  for(let x=-5;x<=5;x++){
+   for(let z=-5;z<=5;z++){
+    if(Math.abs(x)+Math.abs(z)>9)continue;
+
+    cube(x,-0.5,z,dirt);
+
+    if(Math.abs(x)+Math.abs(z)<8){
+     cube(x,0.1,z,grass,1,0.2,1);
+    }else{
+     cube(x,0.1,z,sand,1,0.2,1);
+    }
+   }
+  }
+
+  // Stone underside
+  for(let x=-4;x<=4;x++){
+   for(let z=-4;z<=4;z++){
+    if(Math.abs(x)+Math.abs(z)<6){
+     cube(x,-1.5,z,stone);
+    }
+   }
+  }
+
+  // Minecraft trees
+  function tree(x,z){
+   for(let y=0.5;y<3;y+=1){
+    cube(x,y,z,wood,0.4,1,0.4);
+   }
+
+   for(let y=2;y<4;y++){
+    for(let dx=-1;dx<=1;dx++){
+     for(let dz=-1;dz<=1;dz++){
+      if(Math.abs(dx)+Math.abs(dz)<3){
+       cube(x+dx,y,z+dz,leaves);
+      }
+     }
+    }
+   }
+  }
+
+  tree(-3,-2);
+  tree(3,2);
+  tree(2,-3);
+
+  // Mountain
+  for(let y=0;y<4;y++){
+   const radius=3-y;
+   for(let x=-radius;x<=radius;x++){
+    for(let z=-radius;z<=radius;z++){
+     if(Math.abs(x)+Math.abs(z)<=radius+1){
+      cube(x,y+0.3,z,y===3?stone:grass);
+     }
+    }
+   }
+  }
+
+  // Water
+  const water=new THREE.Mesh(
+   new THREE.PlaneGeometry(100,100),
+   new THREE.MeshStandardMaterial({
+    color:0x124d83,
+    roughness:0.25,
+    metalness:0.2
+   })
+  );
+  water.rotation.x=-Math.PI/2;
+  water.position.y=-3;
+  scene.add(water);
+
+  // Drag controls
+  let dragging=false;
+  let previousX=0;
+  let previousY=0;
+
+  renderer.domElement.style.cursor="grab";
+  renderer.domElement.style.touchAction="none";
+
+  renderer.domElement.addEventListener("pointerdown",e=>{
+   dragging=true;
+   previousX=e.clientX;
+   previousY=e.clientY;
+   renderer.domElement.setPointerCapture(e.pointerId);
+   renderer.domElement.style.cursor="grabbing";
+  });
+
+  renderer.domElement.addEventListener("pointerup",()=>{
+   dragging=false;
+   renderer.domElement.style.cursor="grab";
+  });
+
+  renderer.domElement.addEventListener("pointercancel",()=>{
+   dragging=false;
+   renderer.domElement.style.cursor="grab";
+  });
+
+  renderer.domElement.addEventListener("pointermove",e=>{
+   if(!dragging)return;
+
+   const dx=e.clientX-previousX;
+   const dy=e.clientY-previousY;
+
+   world.rotation.y+=dx*0.008;
+   world.rotation.x+=dy*0.004;
+
+   world.rotation.x=Math.max(-0.5,Math.min(0.5,world.rotation.x));
+
+   previousX=e.clientX;
+   previousY=e.clientY;
+  });
+
+  // Correct responsive sizing
+  function resize(){
+   const width=container.clientWidth;
+   const height=container.clientHeight;
+   if(!width||!height)return;
+
+   camera.aspect=width/height;
+   camera.updateProjectionMatrix();
+   renderer.setSize(width,height);
+  }
+
+  if(window.ResizeObserver){
+   new ResizeObserver(resize).observe(container);
+  }
+
+  window.addEventListener("resize",resize);
+  resize();
+
+  // Animation
+  function animate(){
+   requestAnimationFrame(animate);
+
+   if(!dragging){
+    world.rotation.y+=0.0015;
+   }
+
+   renderer.render(scene,camera);
+  }
+
+  animate();
+
+ }catch(error){
+  console.error("3D World Error:",error);
+  container.textContent="3D world failed to start. Try refreshing the page.";
  }
- new ResizeObserver(resize).observe(container);resize();
- function animate(){
-  requestAnimationFrame(animate);
-  if(!dragging)island.rotation.y+=0.002;
-  renderer.render(scene,camera);
- }
- animate();
 })();
 </script>
 </body>
