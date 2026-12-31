@@ -4,220 +4,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONEPIECEHOME | Minecraft SMP</title>
+<title>ONEPIECEHOME SMP | New Year 2027</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:Arial,sans-serif;
- color:white;
- min-height:100vh;
- background:linear-gradient(135deg,#400713,#8f142a,#26040b);
- transition:background 1.5s ease;
- overflow-x:hidden;
+:root {
+  --bg: #160b12;
+  --panel: #29131d;
+  --accent: #ff4444;
+  --text: #fff;
+  --muted: #e8caca;
 }
 
-body.newyear{
- background:linear-gradient(135deg,#06132d,#142d60,#42234f);
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
-header{
- text-align:center;
- padding:30px 15px;
- background:#0005;
- border-bottom:2px solid #ffffff33;
- position:relative;
- z-index:2;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #531622, #160b12 65%);
+  color: var(--text);
+  transition: background 1.5s, color 1s;
+  overflow-x: hidden;
 }
 
-header h1{
- font-size:clamp(30px,6vw,52px);
- text-shadow:0 0 15px #ff354f;
+body.newyear {
+  --bg: #07152d;
+  --panel: #10264a;
+  --accent: #ffd45c;
+  --muted: #d8e5ff;
+  background: radial-gradient(circle at top, #173d72, #061126 70%);
 }
 
-.newyear header h1{
- color:#ffd66b;
- text-shadow:0 0 20px #e6ac35;
+header {
+  text-align: center;
+  padding: 55px 15px 35px;
+  position: relative;
+  z-index: 2;
 }
 
-header p{margin-top:10px}
-
-nav{
- display:flex;
- justify-content:center;
- gap:10px;
- flex-wrap:wrap;
- padding:18px;
- position:relative;
- z-index:2;
+header h1 {
+  font-size: clamp(34px, 7vw, 65px);
+  color: #ff7777;
+  margin: 10px 0;
+  text-shadow: 0 0 20px #ff3333;
+  transition: color 1s;
 }
 
-.btn{
- display:inline-block;
- padding:12px 18px;
- border:1px solid #ffffff66;
- border-radius:10px;
- background:linear-gradient(135deg,#e52d49,#8e1026);
- color:white;
- font-weight:bold;
- cursor:pointer;
- text-decoration:none;
- transition:transform .25s,background 1s;
+body.newyear header h1 {
+  color: #ffd45c;
+  text-shadow: 0 0 25px #ffbd35;
 }
 
-.btn:hover{transform:translateY(-3px)}
-
-.newyear .btn{
- background:linear-gradient(135deg,#e4b33d,#79501b);
+header p {
+  color: var(--muted);
 }
 
-.container{
- max-width:1000px;
- margin:auto;
- padding:20px;
- position:relative;
- z-index:1;
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(0,0,0,.35);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
 }
 
-.hero{
- text-align:center;
- padding:45px 10px;
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+  transition: .2s;
 }
 
-.hero h2{
- font-size:clamp(27px,5vw,42px);
- margin-bottom:15px;
+nav a:hover {
+  background: var(--accent);
+  color: #111;
 }
 
-.hero p{line-height:1.7}
-
-.panel{
- background:#0005;
- border:1px solid #ffffff44;
- border-radius:16px;
- padding:24px;
- margin:20px auto;
- text-align:center;
- max-width:700px;
+section {
+  width: min(1000px, 92%);
+  margin: 35px auto;
+  position: relative;
+  z-index: 2;
+  text-align: center;
 }
 
-.timer{
- font-size:clamp(25px,5vw,40px);
- font-weight:bold;
- color:#ffe19a;
- margin:15px 0;
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  transition: background 1s, border 1s;
 }
 
-h2.section{
- text-align:center;
- margin:40px 0 20px;
+h2 {
+  color: var(--accent);
+  font-size: 28px;
 }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:16px;
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
 }
 
-.card{
- padding:22px;
- border-radius:14px;
- background:#0005;
- border:1px solid #ffffff44;
- line-height:1.7;
- transition:.3s;
+.time-box {
+  background: rgba(0,0,0,.3);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 15px;
+  min-width: 85px;
 }
 
-.card:hover{
- transform:translateY(-4px);
- border-color:#ffd66b;
+.time-box strong {
+  display: block;
+  font-size: 30px;
+  color: var(--accent);
 }
 
-.card h3{
- color:#ffdc85;
- margin-bottom:10px;
+.time-box span {
+  font-size: 12px;
+  color: var(--muted);
 }
 
-.card p{overflow-wrap:anywhere}
-
-.status{
- display:inline-block;
- padding:6px 13px;
- border-radius:20px;
- background:#a51b32;
- font-size:12px;
- font-weight:bold;
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 8px;
+  background: #d83232;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  transition: .3s;
 }
 
-.status.upcoming{background:#99701e}
-
-.store-card{
- text-align:center;
- padding:35px 20px;
- border:2px solid #ffd66b;
- background:linear-gradient(135deg,#4b101b,#210912);
+.btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.2);
 }
 
-.newyear .store-card{
- background:linear-gradient(135deg,#15264b,#33234f);
- border-color:#ffd66b;
+body.newyear .btn {
+  background: #e5b83d;
+  color: #101b35;
 }
 
-.store-icon{
- font-size:55px;
- margin:18px 0;
+.status {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-weight: bold;
+  margin-top: 10px;
+  background: #a52c2c;
 }
 
-.store-card h3{
- font-size:28px;
- color:#ffd66b;
+body.newyear .status {
+  background: #d8a72e;
+  color: #111;
 }
 
-.store-card p{
- margin:10px 0;
+.server-ip {
+  font-size: 19px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  margin: 12px;
 }
 
-#snowCanvas{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- pointer-events:none;
- z-index:5;
+.lock-icon {
+  font-size: 48px;
 }
 
-#fireworks{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:10;
- overflow:hidden;
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
 }
 
-.firework{
- position:absolute;
- font-size:35px;
- animation:boom 1.5s forwards;
+.team-card {
+  background: rgba(0,0,0,.2);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.1);
 }
 
-@keyframes boom{
- 0%{transform:scale(.2);opacity:1}
- 100%{transform:scale(5);opacity:0}
+.team-card h3 {
+  color: var(--accent);
+  margin-bottom: 8px;
 }
 
-footer{
- text-align:center;
- padding:30px;
- background:#0005;
- margin-top:40px;
- position:relative;
- z-index:2;
+.store-card {
+  border: 2px dashed var(--accent);
 }
 
-@media(max-width:600px){
- .container{padding:12px}
- .hero{padding:35px 10px}
+.store-icon {
+  font-size: 45px;
+  margin: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+  position: relative;
+  z-index: 2;
+}
+
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.firework {
+  position: absolute;
+  font-size: 28px;
+  animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+  0% { transform: scale(.2); opacity: 1; }
+  70% { transform: scale(2); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@media(max-width: 500px) {
+  .time-box { min-width: 65px; padding: 12px 8px; }
+  .time-box strong { font-size: 23px; }
 }
 </style>
 </head>
@@ -228,417 +266,417 @@ footer{
 <div id="fireworks"></div>
 
 <header>
- <h1 id="siteTitle">🎄 ONEPIECEHOME 🎄</h1>
- <p id="subtitle">Christmas Celebration • Minecraft SMP</p>
+  <div style="font-size:45px" id="themeIcon">🎄</div>
+  <h1>ONEPIECEHOME SMP</h1>
+  <p id="themeMessage">Christmas Celebration is here!</p>
+  <div class="status" id="themeStatus">🎄 CHRISTMAS EVENT</div>
 </header>
 
 <nav>
- <a class="btn" href="#home">Home</a>
- <a class="btn" href="#events">Events</a>
- <a class="btn" href="#server">Server</a>
- <a class="btn" href="#store">🛒 Store</a>
- <a class="btn" href="#team">Team</a>
- <a class="btn" href="https://discord.gg/F8DeHtSku" target="_blank">Discord</a>
+  <a href="#home">Home</a>
+  <a href="#events">Events</a>
+  <a href="#server">Server</a>
+  <a href="#store">Store</a>
+  <a href="#team">Team</a>
+  <a href="#discord">Discord</a>
 </nav>
 
-<main class="container">
+<section id="home">
+  <div class="panel">
+    <h2 id="mainHeading">🎄 Christmas & New Year 2027</h2>
+    <p id="mainMessage">A new adventure is coming to ONEPIECEHOME!</p>
 
-<section class="hero" id="home">
- <h2 id="welcome">🎅 Merry Christmas, Warriors!</h2>
+    <div class="countdown" id="countdown">
+      <div class="time-box">
+        <strong id="days">00</strong><span>DAYS</span>
+      </div>
+      <div class="time-box">
+        <strong id="hours">00</strong><span>HOURS</span>
+      </div>
+      <div class="time-box">
+        <strong id="minutes">00</strong><span>MINUTES</span>
+      </div>
+      <div class="time-box">
+        <strong id="seconds">00</strong><span>SECONDS</span>
+      </div>
+    </div>
 
- <p id="welcomeText">
- Welcome to ONEPIECEHOME! Celebrate with your friends
- and prepare for New Year 2027!
- </p>
-
- <div class="panel">
-  <h3 id="timerTitle">🎄 Countdown to New Year 2027</h3>
-  <div class="timer" id="countdown">Loading...</div>
-  <p id="timerDescription">Time remaining until midnight IST</p>
- </div>
+    <h3 id="countdownLabel">Time until New Year 2027</h3>
+  </div>
 </section>
 
 <section id="events">
- <h2 class="section">🎉 Server Events</h2>
+  <h2>🎉 EVENTS</h2>
+  <div class="panel">
+    <h3>🎄 Christmas Celebration</h3>
+    <p>Enjoy the Christmas atmosphere at ONEPIECEHOME!</p>
+    <span class="status">CHRISTMAS EVENT</span>
 
- <div class="grid">
-  <div class="card">
-   <h3>🎄 Christmas Event</h3>
-   <span class="status" id="christmasStatus">ONGOING</span>
-   <p id="christmasText">
-    Enjoy the Christmas celebration with the community!
-   </p>
+    <hr style="border-color:#ffffff22;margin:25px">
+
+    <h3>🎆 New Year 2027</h3>
+    <p>Celebrate the beginning of a brand-new year!</p>
+    <span class="status">UPCOMING EVENT</span>
+    <p>Theme automatically changes at midnight on 1 January 2027.</p>
   </div>
-
-  <div class="card">
-   <h3>🎆 New Year 2027</h3>
-   <span class="status upcoming" id="newyearStatus">UPCOMING</span>
-   <p id="newyearEventText">
-    A new year, new adventures and new memories!
-   </p>
-  </div>
- </div>
-</section>
-
-<!-- STORE -->
-<section id="store">
- <h2 class="section">🛒 ONEPIECEHOME STORE</h2>
-
- <div class="panel store-card">
-  <h3>STORE COMING SOON!</h3>
-
-  <div class="store-icon">🎁 💎 ⚔️</div>
-
-  <p>Something exciting is on the way!</p>
-
-  <p>
-   Get ready for ranks, kits, special items
-   and exclusive server rewards!
-  </p>
-
-  <br>
-
-  <span class="status upcoming">COMING SOON</span>
- </div>
 </section>
 
 <section id="server">
- <h2 class="section">⚔️ Join Our Server</h2>
+  <h2>⚔️ SERVER INFORMATION</h2>
 
- <div class="grid">
-  <div class="card">
-   <h3>Java Edition</h3>
-   <p>paid52.skilloraclouds.com:20009</p>
-   <br>
-   <button class="btn" onclick="copyIP('paid52.skilloraclouds.com:20009')">
-    Copy Java IP
-   </button>
+  <div class="panel" id="ipLocked">
+    <div class="lock-icon">🔒</div>
+    <h3>SERVER IP IS LOCKED!</h3>
+    <p>The server IP will automatically be revealed at:</p>
+    <h2>10:00 PM IST</h2>
+    <p>31 December 2026</p>
+
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="ipHours">00</strong><span>HOURS</span>
+      </div>
+      <div class="time-box">
+        <strong id="ipMinutes">00</strong><span>MINUTES</span>
+      </div>
+      <div class="time-box">
+        <strong id="ipSeconds">00</strong><span>SECONDS</span>
+      </div>
+    </div>
+    <span class="status">WAITING FOR REVEAL</span>
   </div>
 
-  <div class="card">
-   <h3>Bedrock Edition</h3>
-   <p>IP: paid52.skilloraclouds.com</p>
-   <p>Port: 20023</p>
-   <br>
-   <button class="btn" onclick="copyIP('paid52.skilloraclouds.com')">
-    Copy Bedrock IP
-   </button>
+  <div class="panel" id="ipContent" style="display:none">
+    <h3>🎉 SERVER IP UNLOCKED!</h3>
+    <p>Welcome to ONEPIECEHOME SMP!</p>
+
+    <h3>☕ Java Edition</h3>
+    <div class="server-ip">paid52.skilloraclouds.com:20009</div>
+    <button class="btn" onclick="copyIP('paid52.skilloraclouds.com:20009')">
+      COPY JAVA IP
+    </button>
+
+    <hr style="border-color:#ffffff22;margin:20px">
+
+    <h3>📱 Bedrock Edition</h3>
+    <div class="server-ip">paid52.skilloraclouds.com</div>
+    <p>Port: <strong>20023</strong></p>
+    <button class="btn" onclick="copyIP('paid52.skilloraclouds.com')">
+      COPY BEDROCK IP
+    </button>
   </div>
- </div>
+</section>
+
+<section id="store">
+  <h2>🛒 ONEPIECEHOME STORE</h2>
+  <div class="panel store-card">
+    <h3>STORE COMING SOON!</h3>
+    <div class="store-icon">🎁 💎 ⚔️</div>
+    <p>Something exciting is on the way!</p>
+    <p>Get ready for ranks, kits, special items and exclusive server rewards!</p>
+    <span class="status">COMING SOON</span>
+  </div>
 </section>
 
 <section id="team">
- <h2 class="section">👑 Our Team</h2>
-
- <div class="grid">
-  <div class="card">
-   <h3>OWNER</h3>
-   <p>LUFFY</p>
+  <h2>👑 OUR TEAM</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <h3>OWNER</h3>
+      <p>LUFFY</p>
+    </div>
+    <div class="team-card">
+      <h3>FOUNDER</h3>
+      <p>ZORO</p>
+    </div>
+    <div class="team-card">
+      <h3>DEVELOPER</h3>
+      <p>DADDY_FOX</p>
+    </div>
+    <div class="team-card">
+      <h3>DEVELOPER</h3>
+      <p>gondx__</p>
+    </div>
+    <div class="team-card">
+      <h3>DEVELOPER</h3>
+      <p>TENSAIMYSH</p>
+    </div>
+    <div class="team-card">
+      <h3>OP</h3>
+      <p>SANJI</p>
+    </div>
   </div>
-
-  <div class="card">
-   <h3>FOUNDER</h3>
-   <p>ZORO</p>
-  </div>
-
-  <div class="card">
-   <h3>DEVELOPERS</h3>
-   <p>DADDY_FOX</p>
-   <p>gondx__</p>
-   <p>TENSAIMYSH</p>
-  </div>
-
-  <div class="card">
-   <h3>OP</h3>
-   <p>SANJI</p>
-  </div>
- </div>
 </section>
 
-<section>
- <h2 class="section">💬 Community</h2>
-
- <div class="panel">
-  <h3>Join Our Discord</h3>
-  <p>Get server announcements and community updates.</p>
-  <br>
-  <a class="btn" href="https://discord.gg/F8DeHtSku" target="_blank">
-   Join Discord
-  </a>
- </div>
+<section id="discord">
+  <h2>💬 JOIN OUR COMMUNITY</h2>
+  <div class="panel">
+    <p>Join our Discord for announcements, events and updates!</p>
+    <a class="btn" href="https://discord.gg/F8DeHtSku" target="_blank">
+      JOIN DISCORD
+    </a>
+  </div>
 </section>
-
-</main>
 
 <footer>
- <p>© 2026–2027 ONEPIECEHOME Minecraft SMP</p>
- <p>Made for our warriors ❤️</p>
+  <p>© 2026–2027 ONEPIECEHOME SMP</p>
+  <p>Made for our amazing Minecraft community ❤️</p>
 </footer>
 
 <script>
+// ======================================
+// EVENT TIMES — INDIA STANDARD TIME
+// ======================================
 
-/* NEW YEAR DATE - INDIA TIME */
+const ipRevealTime =
+  new Date("2026-12-31T22:00:00+05:30").getTime();
+
 const newYearTime =
- new Date("2027-01-01T00:00:00+05:30").getTime();
+  new Date("2027-01-01T00:00:00+05:30").getTime();
 
 let newYearActivated = false;
-let fireworksPlayed = false;
 
-/* CHANGE THEME */
-function activateNewYear(){
+// ======================================
+// IP AUTOMATIC REVEAL
+// ======================================
 
- if(newYearActivated)return;
+function updateIPReveal() {
+  const remaining = ipRevealTime - Date.now();
 
- newYearActivated=true;
+  if (remaining <= 0) {
+    document.getElementById("ipLocked").style.display = "none";
+    document.getElementById("ipContent").style.display = "block";
+    return;
+  }
 
- document.body.classList.add("newyear");
+  document.getElementById("ipHours").textContent =
+    String(Math.floor(remaining / 3600000)).padStart(2, "0");
 
- document.getElementById("siteTitle").textContent =
-  "🎆 ONEPIECEHOME 2027 🎆";
+  document.getElementById("ipMinutes").textContent =
+    String(Math.floor((remaining % 3600000) / 60000)).padStart(2, "0");
 
- document.getElementById("subtitle").textContent =
-  "Happy New Year • New Adventures Begin!";
+  document.getElementById("ipSeconds").textContent =
+    String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0");
+}
 
- document.getElementById("welcome").textContent =
-  "🎉 HAPPY NEW YEAR 2027!";
+// ======================================
+// NEW YEAR COUNTDOWN
+// ======================================
 
- document.getElementById("welcomeText").textContent =
-  "Welcome to a brand-new year of adventures with ONEPIECEHOME!";
+function updateCountdown() {
+  const remaining = newYearTime - Date.now();
 
- document.getElementById("timerTitle").textContent =
-  "🎆 NEW YEAR HAS ARRIVED!";
+  if (remaining <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
 
- document.getElementById("timerDescription").textContent =
-  "Welcome to 2027!";
+    activateNewYear();
+    return;
+  }
 
- document.getElementById("countdown").textContent =
-  "HAPPY NEW YEAR!";
+  document.getElementById("days").textContent =
+    String(Math.floor(remaining / 86400000)).padStart(2, "0");
 
- document.getElementById("christmasStatus").textContent =
-  "COMPLETED";
+  document.getElementById("hours").textContent =
+    String(Math.floor((remaining % 86400000) / 3600000)).padStart(2, "0");
 
- document.getElementById("christmasText").textContent =
-  "The Christmas celebration has ended. See you next Christmas!";
+  document.getElementById("minutes").textContent =
+    String(Math.floor((remaining % 3600000) / 60000)).padStart(2, "0");
 
- document.getElementById("newyearStatus").textContent =
-  "ONGOING";
+  document.getElementById("seconds").textContent =
+    String(Math.floor((remaining % 60000) / 1000)).padStart(2, "0");
+}
 
- document.getElementById("newyearEventText").textContent =
-  "🎆 Welcome to 2027! New adventures begin!";
+// ======================================
+// NEW YEAR THEME
+// ======================================
 
- if(!fireworksPlayed){
-  fireworksPlayed=true;
+function activateNewYear() {
+  if (newYearActivated) return;
+
+  newYearActivated = true;
+  document.body.classList.add("newyear");
+
+  document.getElementById("themeIcon").textContent = "🎆";
+  document.getElementById("themeMessage").textContent =
+    "HAPPY NEW YEAR 2027!";
+
+  document.getElementById("themeStatus").textContent =
+    "🎆 NEW YEAR 2027";
+
+  document.getElementById("mainHeading").textContent =
+    "🎆 HAPPY NEW YEAR 2027!";
+
+  document.getElementById("mainMessage").textContent =
+    "A brand-new year, a brand-new adventure!";
+
+  document.getElementById("countdownLabel").textContent =
+    "WELCOME TO 2027!";
+
+  document.querySelector("#events .panel h3").textContent =
+    "🎆 New Year Celebration";
+
+  document.querySelector("#events .panel .status").textContent =
+    "NEW YEAR EVENT";
+
   launchFireworks();
- }
 }
 
-/* LIVE COUNTDOWN */
-function updateCountdown(){
+// ======================================
+// FIREWORKS
+// ======================================
 
- const remaining = newYearTime - Date.now();
+function launchFireworks() {
+  const container = document.getElementById("fireworks");
+  const symbols = ["🎆", "✨", "🎇", "⭐"];
 
- if(remaining<=0){
-  activateNewYear();
-  return;
- }
+  let count = 0;
 
- const days=Math.floor(remaining/86400000);
- const hours=Math.floor((remaining%86400000)/3600000);
- const minutes=Math.floor((remaining%3600000)/60000);
- const seconds=Math.floor((remaining%60000)/1000);
+  const interval = setInterval(() => {
+    const firework = document.createElement("div");
+    firework.className = "firework";
+    firework.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
- document.getElementById("countdown").textContent =
-  `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    firework.style.left = Math.random() * 95 + "%";
+    firework.style.top = Math.random() * 85 + "%";
+
+    container.appendChild(firework);
+
+    setTimeout(() => firework.remove(), 1600);
+
+    count++;
+
+    if (count >= 50) clearInterval(interval);
+  }, 180);
 }
 
-/* FIREWORKS */
-function launchFireworks(){
+// ======================================
+// COPY SERVER IP
+// ======================================
 
- const layer=document.getElementById("fireworks");
- let count=0;
-
- const interval=setInterval(()=>{
-
-  const item=document.createElement("div");
-
-  item.className="firework";
-  item.textContent=["🎆","✨","🎇","🌟"][
-   Math.floor(Math.random()*4)
-  ];
-
-  item.style.left=Math.random()*95+"%";
-  item.style.top=Math.random()*80+"%";
-
-  layer.appendChild(item);
-
-  setTimeout(()=>item.remove(),1600);
-
-  count++;
-
-  if(count>=35)clearInterval(interval);
-
- },180);
+function copyIP(value) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(value)
+      .then(() => alert("IP copied: " + value))
+      .catch(() => fallbackCopy(value));
+  } else {
+    fallbackCopy(value);
+  }
 }
 
-/* COPY SERVER IP */
-function copyIP(value){
+function fallbackCopy(value) {
+  const area = document.createElement("textarea");
+  area.value = value;
+  document.body.appendChild(area);
+  area.select();
 
- if(navigator.clipboard && window.isSecureContext){
+  try {
+    document.execCommand("copy");
+    alert("IP copied: " + value);
+  } catch (error) {
+    alert("Copy failed. Please copy manually: " + value);
+  }
 
-  navigator.clipboard.writeText(value)
-   .then(()=>alert("Copied: "+value))
-   .catch(()=>fallbackCopy(value));
-
- }else{
-  fallbackCopy(value);
- }
+  area.remove();
 }
 
-function fallbackCopy(value){
+// ======================================
+// SNOW + MOUSE CLEARING EFFECT
+// ======================================
 
- const field=document.createElement("textarea");
+const canvas = document.getElementById("snowCanvas");
+const ctx = canvas.getContext("2d");
 
- field.value=value;
- document.body.appendChild(field);
- field.select();
+let flakes = [];
+let wipeAreas = [];
+let mouse = { x: -1000, y: -1000 };
 
- document.execCommand("copy");
-
- field.remove();
-
- alert("Copied: "+value);
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
 }
 
-/* FALLING SNOW + MOUSE WIPE */
-const canvas=document.getElementById("snowCanvas");
-const ctx=canvas.getContext("2d");
-
-let w=0,h=0;
-let flakes=[];
-let wipeAreas=[];
-let lastWipe=0;
-
-function resizeCanvas(){
-
- const dpr=Math.min(window.devicePixelRatio||1,2);
-
- w=window.innerWidth;
- h=window.innerHeight;
-
- canvas.width=w*dpr;
- canvas.height=h*dpr;
-
- canvas.style.width=w+"px";
- canvas.style.height=h+"px";
-
- ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-
-window.addEventListener("resize",resizeCanvas);
+window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-function makeFlake(){
-
- return {
-  x:Math.random()*w,
-  y:Math.random()*h,
-  r:Math.random()*3+1,
-  speed:Math.random()*1.5+0.5,
-  drift:Math.random()*0.8-0.4,
-  alpha:Math.random()*0.5+0.4
- };
+for (let i = 0; i < 170; i++) {
+  flakes.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2.5 + 1,
+    speed: Math.random() * 1.5 + .5,
+    drift: Math.random() * .8 - .4
+  });
 }
 
-for(let i=0;i<170;i++){
- flakes.push(makeFlake());
-}
-
-/* MOUSE CLEARS SNOW */
-window.addEventListener("pointermove",event=>{
-
- const now=performance.now();
-
- if(now-lastWipe>12){
+window.addEventListener("pointermove", event => {
+  mouse.x = event.clientX;
+  mouse.y = event.clientY;
 
   wipeAreas.push({
-   x:event.clientX,
-   y:event.clientY,
-   time:now
+    x: mouse.x,
+    y: mouse.y,
+    time: Date.now()
+  });
+});
+
+function animateSnow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const now = Date.now();
+
+  wipeAreas = wipeAreas.filter(area =>
+    now - area.time < 1100
+  );
+
+  flakes.forEach(flake => {
+    flake.y += flake.speed;
+    flake.x += flake.drift;
+
+    if (flake.y > canvas.height + 5) {
+      flake.y = -5;
+      flake.x = Math.random() * canvas.width;
+    }
+
+    if (flake.x > canvas.width) flake.x = 0;
+    if (flake.x < 0) flake.x = canvas.width;
+
+    const cleared = wipeAreas.some(area => {
+      const dx = flake.x - area.x;
+      const dy = flake.y - area.y;
+      return dx * dx + dy * dy < 48 * 48;
+    });
+
+    if (!cleared) {
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255,255,255,.85)";
+      ctx.fill();
+    }
   });
 
-  lastWipe=now;
- }
-
-},{passive:true});
-
-/* CHECK CLEARED AREAS */
-function isWiped(x,y,now){
-
- for(let i=wipeAreas.length-1;i>=0;i--){
-
-  const area=wipeAreas[i];
-
-  if(now-area.time>1100){
-   wipeAreas.splice(i,1);
-   continue;
-  }
-
-  const dx=x-area.x;
-  const dy=y-area.y;
-
-  if(dx*dx+dy*dy<48*48){
-   return true;
-  }
- }
-
- return false;
+  requestAnimationFrame(animateSnow);
 }
 
-/* ANIMATE SNOW */
-function animateSnow(now){
+// ======================================
+// START EVERYTHING
+// ======================================
 
- ctx.clearRect(0,0,w,h);
-
- for(const f of flakes){
-
-  f.y+=f.speed;
-  f.x+=f.drift;
-
-  if(f.y>h+10){
-   f.y=-10;
-   f.x=Math.random()*w;
-  }
-
-  if(f.x>w)f.x=0;
-  if(f.x<0)f.x=w;
-
-  if(!isWiped(f.x,f.y,now)){
-
-   ctx.beginPath();
-   ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-   ctx.fillStyle=`rgba(255,255,255,${f.alpha})`;
-   ctx.fill();
-  }
- }
-
- requestAnimationFrame(animateSnow);
-}
-
-requestAnimationFrame(animateSnow);
-
-/* START WEBSITE */
-function startWebsite(){
-
- if(Date.now()>=newYearTime){
-  activateNewYear();
- }else{
+function startWebsite() {
+  updateIPReveal();
   updateCountdown();
- }
+
+  // Check again every second.
+  setInterval(updateIPReveal, 1000);
+  setInterval(updateCountdown, 1000);
+
+  // Start the snowfall.
+  animateSnow();
 }
 
 startWebsite();
-setInterval(updateCountdown,1000);
-
 </script>
 
 </body>
