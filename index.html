@@ -33,7 +33,6 @@ header{
 
 header h1{
  font-size:clamp(30px,6vw,52px);
- color:white;
  text-shadow:0 0 15px #ff354f;
 }
 
@@ -144,7 +143,7 @@ h2.section{
 
 .status{
  display:inline-block;
- padding:5px 12px;
+ padding:6px 13px;
  border-radius:20px;
  background:#a51b32;
  font-size:12px;
@@ -152,6 +151,32 @@ h2.section{
 }
 
 .status.upcoming{background:#99701e}
+
+.store-card{
+ text-align:center;
+ padding:35px 20px;
+ border:2px solid #ffd66b;
+ background:linear-gradient(135deg,#4b101b,#210912);
+}
+
+.newyear .store-card{
+ background:linear-gradient(135deg,#15264b,#33234f);
+ border-color:#ffd66b;
+}
+
+.store-icon{
+ font-size:55px;
+ margin:18px 0;
+}
+
+.store-card h3{
+ font-size:28px;
+ color:#ffd66b;
+}
+
+.store-card p{
+ margin:10px 0;
+}
 
 #snowCanvas{
  position:fixed;
@@ -211,6 +236,7 @@ footer{
  <a class="btn" href="#home">Home</a>
  <a class="btn" href="#events">Events</a>
  <a class="btn" href="#server">Server</a>
+ <a class="btn" href="#store">🛒 Store</a>
  <a class="btn" href="#team">Team</a>
  <a class="btn" href="https://discord.gg/F8DeHtSku" target="_blank">Discord</a>
 </nav>
@@ -251,6 +277,28 @@ footer{
     A new year, new adventures and new memories!
    </p>
   </div>
+ </div>
+</section>
+
+<!-- STORE -->
+<section id="store">
+ <h2 class="section">🛒 ONEPIECEHOME STORE</h2>
+
+ <div class="panel store-card">
+  <h3>STORE COMING SOON!</h3>
+
+  <div class="store-icon">🎁 💎 ⚔️</div>
+
+  <p>Something exciting is on the way!</p>
+
+  <p>
+   Get ready for ranks, kits, special items
+   and exclusive server rewards!
+  </p>
+
+  <br>
+
+  <span class="status upcoming">COMING SOON</span>
  </div>
 </section>
 
@@ -329,20 +377,14 @@ footer{
 
 <script>
 
-/* ==================================
-   NEW YEAR DATE - INDIA TIME
-================================== */
-
+/* NEW YEAR DATE - INDIA TIME */
 const newYearTime =
  new Date("2027-01-01T00:00:00+05:30").getTime();
 
 let newYearActivated = false;
 let fireworksPlayed = false;
 
-/* ==================================
-   CHANGE WEBSITE THEME
-================================== */
-
+/* CHANGE THEME */
 function activateNewYear(){
 
  if(newYearActivated)return;
@@ -390,48 +432,42 @@ function activateNewYear(){
  }
 }
 
-/* ==================================
-   LIVE COUNTDOWN
-================================== */
-
+/* LIVE COUNTDOWN */
 function updateCountdown(){
 
  const remaining = newYearTime - Date.now();
 
- if(remaining <= 0){
+ if(remaining<=0){
   activateNewYear();
   return;
  }
 
- const days = Math.floor(remaining / 86400000);
- const hours = Math.floor((remaining % 86400000) / 3600000);
- const minutes = Math.floor((remaining % 3600000) / 60000);
- const seconds = Math.floor((remaining % 60000) / 1000);
+ const days=Math.floor(remaining/86400000);
+ const hours=Math.floor((remaining%86400000)/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ const seconds=Math.floor((remaining%60000)/1000);
 
  document.getElementById("countdown").textContent =
   `${days}d ${hours}h ${minutes}m ${seconds}s`;
 }
 
-/* ==================================
-   FIREWORKS
-================================== */
-
+/* FIREWORKS */
 function launchFireworks(){
 
- const layer = document.getElementById("fireworks");
- let count = 0;
+ const layer=document.getElementById("fireworks");
+ let count=0;
 
- const interval = setInterval(()=>{
+ const interval=setInterval(()=>{
 
-  const item = document.createElement("div");
+  const item=document.createElement("div");
 
-  item.className = "firework";
-  item.textContent = ["🎆","✨","🎇","🌟"][
+  item.className="firework";
+  item.textContent=["🎆","✨","🎇","🌟"][
    Math.floor(Math.random()*4)
   ];
 
-  item.style.left = Math.random()*95 + "%";
-  item.style.top = Math.random()*80 + "%";
+  item.style.left=Math.random()*95+"%";
+  item.style.top=Math.random()*80+"%";
 
   layer.appendChild(item);
 
@@ -439,23 +475,18 @@ function launchFireworks(){
 
   count++;
 
-  if(count >= 35){
-   clearInterval(interval);
-  }
+  if(count>=35)clearInterval(interval);
 
  },180);
 }
 
-/* ==================================
-   COPY SERVER IP
-================================== */
-
+/* COPY SERVER IP */
 function copyIP(value){
 
  if(navigator.clipboard && window.isSecureContext){
 
   navigator.clipboard.writeText(value)
-   .then(()=>alert("Copied: " + value))
+   .then(()=>alert("Copied: "+value))
    .catch(()=>fallbackCopy(value));
 
  }else{
@@ -465,9 +496,9 @@ function copyIP(value){
 
 function fallbackCopy(value){
 
- const field = document.createElement("textarea");
+ const field=document.createElement("textarea");
 
- field.value = value;
+ field.value=value;
  document.body.appendChild(field);
  field.select();
 
@@ -475,34 +506,30 @@ function fallbackCopy(value){
 
  field.remove();
 
- alert("Copied: " + value);
+ alert("Copied: "+value);
 }
 
-/* ==================================
-   FALLING SNOW + MOUSE WIPE
-================================== */
+/* FALLING SNOW + MOUSE WIPE */
+const canvas=document.getElementById("snowCanvas");
+const ctx=canvas.getContext("2d");
 
-const canvas = document.getElementById("snowCanvas");
-const ctx = canvas.getContext("2d");
-
-let w = 0;
-let h = 0;
-let flakes = [];
-let wipeAreas = [];
-let lastWipe = 0;
+let w=0,h=0;
+let flakes=[];
+let wipeAreas=[];
+let lastWipe=0;
 
 function resizeCanvas(){
 
- const dpr = Math.min(window.devicePixelRatio || 1,2);
+ const dpr=Math.min(window.devicePixelRatio||1,2);
 
- w = window.innerWidth;
- h = window.innerHeight;
+ w=window.innerWidth;
+ h=window.innerHeight;
 
- canvas.width = w*dpr;
- canvas.height = h*dpr;
+ canvas.width=w*dpr;
+ canvas.height=h*dpr;
 
- canvas.style.width = w+"px";
- canvas.style.height = h+"px";
+ canvas.style.width=w+"px";
+ canvas.style.height=h+"px";
 
  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
@@ -526,11 +553,10 @@ for(let i=0;i<170;i++){
  flakes.push(makeFlake());
 }
 
-/* Create cleared trail around mouse */
-
+/* MOUSE CLEARS SNOW */
 window.addEventListener("pointermove",event=>{
 
- const now = performance.now();
+ const now=performance.now();
 
  if(now-lastWipe>12){
 
@@ -545,8 +571,7 @@ window.addEventListener("pointermove",event=>{
 
 },{passive:true});
 
-/* Detect snow cleared by cursor */
-
+/* CHECK CLEARED AREAS */
 function isWiped(x,y,now){
 
  for(let i=wipeAreas.length-1;i>=0;i--){
@@ -569,8 +594,7 @@ function isWiped(x,y,now){
  return false;
 }
 
-/* Animate falling snow */
-
+/* ANIMATE SNOW */
 function animateSnow(now){
 
  ctx.clearRect(0,0,w,h);
@@ -591,11 +615,8 @@ function animateSnow(now){
   if(!isWiped(f.x,f.y,now)){
 
    ctx.beginPath();
-
    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-
    ctx.fillStyle=`rgba(255,255,255,${f.alpha})`;
-
    ctx.fill();
   }
  }
@@ -605,14 +626,20 @@ function animateSnow(now){
 
 requestAnimationFrame(animateSnow);
 
-/* ==================================
-   START WEBSITE
-================================== */
+/* START WEBSITE */
+function startWebsite(){
 
-updateCountdown();
+ if(Date.now()>=newYearTime){
+  activateNewYear();
+ }else{
+  updateCountdown();
+ }
+}
 
+startWebsite();
 setInterval(updateCountdown,1000);
 
 </script>
+
 </body>
 </html>
